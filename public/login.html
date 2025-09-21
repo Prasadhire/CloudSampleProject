@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Tuition Class</title>
+    <link rel="stylesheet" href="login.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<div class="container">
+  <h2>Login</h2>
+  <div class="card">
+    <form id="loginForm">
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" id="loginEmail" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" id="loginPassword" class="form-control" required>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbAjsL8U-wN8hhZgOKH3U5Bwtp2vly9a0",
+    authDomain: "tuitionclassproject.firebaseapp.com",
+    databaseURL: "https://tuitionclassproject-default-rtdb.firebaseio.com",
+    projectId: "tuitionclassproject",
+    storageBucket: "tuitionclassproject.appspot.com",
+    messagingSenderId: "766403720976",
+    appId: "1:766403720976:web:8f87cf31743f1d7dca1795"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    signInWithEmailAndPassword(auth, email, password)
+  .then((userCredential) => {
+    Swal.fire({
+      icon: 'success',
+      title: 'Success',
+      text: 'Logged in Successfully!',
+      timer: 2000, // Show for 2 seconds
+      showConfirmButton: false
+    });
+    setTimeout(() => {
+      window.location.href = 'portfolio.html'; // Redirect after 2 seconds
+    }, 1000);
+  })
+  .catch((error) => {
+    Swal.fire('Error', error.message, 'error');
+  });
+
+  });
+</script>
+
+</body>
+</html>

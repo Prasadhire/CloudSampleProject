@@ -1,0 +1,142 @@
+/* Reset and Basic Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+    background-color: #f2f6fc;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  /* Container */
+  .container {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    transition: 0.4s all ease;
+  }
+  
+  .container:hover {
+    transform: translateY(-4px);
+  }
+  
+  /* Heading */
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2d89ef;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Labels */
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  /* Inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccd0d5;
+    border-radius: 10px;
+    background-color: #f7f8fa;
+    transition: all 0.3s ease;
+  }
+  
+  input:focus {
+    border-color: #2d89ef;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(45, 137, 239, 0.3);
+  }
+  
+  /* Button */
+  button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #2d89ef, #4facfe);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  button:hover {
+    background: linear-gradient(135deg, #4facfe, #2d89ef);
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(45, 137, 239, 0.3);
+  }
+  
+  /* Links */
+  a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #2d89ef;
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    width: 100%;
+    transition: 0.3s ease;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Card Styles for Login Page */
+  .card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+  }
+  
+  .card button {
+    margin-top: 20px;
+  }
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .container, .card {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
